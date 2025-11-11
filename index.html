@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaavalan - Enterprise Cybersecurity Solutions</title>
+    <title>CyberCheck360 - Threat Intelligence Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -11,1253 +12,882 @@
             box-sizing: border-box;
         }
 
-        :root {
-            --primary: #10b981;
-            --primary-dark: #059669;
-            --primary-light: #34d399;
-            --secondary: #14b8a6;
-            --accent: #06b6d4;
-            --dark: #0f172a;
-            --darker: #020617;
-            --gray-dark: #1e293b;
-            --gray: #64748b;
-            --gray-light: #cbd5e1;
-            --light: #f8fafc;
-            --success: #22c55e;
-        }
-
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--darker);
-            color: var(--light);
-            overflow-x: hidden;
-            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
         }
 
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 0;
-            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        body.light-mode {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #1e293b;
         }
 
-        .nav-container {
+        .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 0 3rem;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
+        body.light-mode .header {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
         .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 1.75rem;
+            font-size: 24px;
             font-weight: 700;
-            color: var(--light);
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--gray-light);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.3s;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .cta-btn {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 0.75rem 1.75rem;
-            border-radius: 8px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
-        }
-
-        .cta-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.4);
-            background: linear-gradient(135deg, var(--primary-light), var(--primary));
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            padding-top: 80px;
-            background: linear-gradient(135deg, var(--darker) 0%, #0a1628 50%, var(--darker) 100%);
-        }
-
-        .hero-pattern {
-            position: absolute;
-            inset: 0;
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(20, 184, 166, 0.06) 0%, transparent 50%),
-                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-            opacity: 0.4;
-        }
-
-        .hero-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 3rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            font-size: 0.875rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-        }
-
-        .hero-content h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            color: var(--light);
-            letter-spacing: -1px;
-        }
-
-        .hero-content h1 .highlight {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .hero-content p {
-            font-size: 1.25rem;
-            color: var(--gray-light);
-            margin-bottom: 2.5rem;
-            line-height: 1.8;
-        }
-
-        .hero-form {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .hero-form input {
+        .search-info {
             flex: 1;
-            padding: 1rem 1.5rem;
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            background: rgba(15, 23, 42, 0.6);
-            border-radius: 10px;
-            color: var(--light);
-            font-size: 1rem;
-            transition: all 0.3s;
+            margin: 0 40px;
         }
 
-        .hero-form input:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: rgba(15, 23, 42, 0.8);
-        }
-
-        .hero-form input::placeholder {
-            color: var(--gray);
-        }
-
-        .hero-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-            padding-top: 3rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 0.875rem;
-            color: var(--gray);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .hero-visual {
-            position: relative;
-            height: 600px;
-        }
-
-        .dashboard-mockup {
-            position: absolute;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(20px);
-        }
-
-        .dashboard-1 {
-            top: 0;
-            left: 0;
-            width: 320px;
-            animation: float 8s ease-in-out infinite;
-        }
-
-        .dashboard-2 {
-            top: 40%;
-            right: 0;
-            width: 280px;
-            animation: float 8s ease-in-out infinite 2s;
-        }
-
-        .dashboard-3 {
-            bottom: 0;
-            left: 10%;
-            width: 300px;
-            animation: float 8s ease-in-out infinite 4s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(1deg); }
-        }
-
-        .dashboard-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .dashboard-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .dashboard-title {
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: var(--light);
-        }
-
-        .dashboard-subtitle {
-            font-size: 0.875rem;
-            color: var(--gray);
-        }
-
-        .metric-bar {
-            background: rgba(16, 185, 129, 0.1);
-            height: 8px;
-            border-radius: 10px;
-            margin-top: 1rem;
-            overflow: hidden;
-        }
-
-        .metric-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            border-radius: 10px;
-            animation: fillBar 2s ease-out;
-        }
-
-        @keyframes fillBar {
-            from { width: 0; }
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 0.375rem 0.875rem;
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid var(--primary);
-            border-radius: 20px;
-            color: var(--primary);
-            font-size: 0.75rem;
+        .url-display {
+            font-size: 18px;
             font-weight: 600;
-            margin-top: 1rem;
+            color: #f1f5f9;
+            margin-bottom: 8px;
         }
 
-        /* Products Section */
-        .products {
-            padding: 8rem 3rem;
-            background: var(--dark);
+        .last-searched {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        body.light-mode .last-searched {
+            color: #64748b;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
             position: relative;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 5rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .section-tag {
-            display: inline-block;
-            padding: 0.5rem 1.25rem;
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 50px;
-            color: var(--primary);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-size: 0.875rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .section-header h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            color: var(--light);
-            letter-spacing: -1px;
-        }
-
-        .section-header p {
-            font-size: 1.125rem;
-            color: var(--gray-light);
-            line-height: 1.8;
-        }
-
-        .products-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-            gap: 2rem;
-        }
-
-        .product-card {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.6));
-            border: 1px solid rgba(16, 185, 129, 0.15);
-            border-radius: 20px;
-            padding: 3rem;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 60px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            margin-right: 12px;
         }
 
-        .product-card::before {
-            content: '';
+        body.light-mode .theme-toggle {
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle-slider {
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-            transform: scaleX(0);
-            transition: transform 0.4s;
-        }
-
-        .product-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent 60%);
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-            box-shadow: 0 30px 60px rgba(16, 185, 129, 0.15);
-        }
-
-        .product-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .product-card:hover::after {
-            opacity: 1;
-        }
-
-        .product-icon-wrapper {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 16px;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border-radius: 50%;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+            font-size: 12px;
         }
 
-        .product-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--light);
-            font-weight: 700;
-            position: relative;
-            z-index: 1;
+        .theme-toggle.active .theme-toggle-slider {
+            left: 33px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
         }
 
-        .product-card p {
-            color: var(--gray-light);
-            line-height: 1.8;
-            margin-bottom: 2rem;
-            position: relative;
-            z-index: 1;
+        .action-buttons {
+            display: flex;
+            gap: 12px;
         }
 
-        .feature-tags {
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Main Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        body.light-mode .card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.light-mode .card-title {
+            color: #1e293b;
+        }
+
+        .card-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border-radius: 2px;
+        }
+
+        /* IP Information */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        body.light-mode .info-label {
+            color: #64748b;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: #f1f5f9;
+            font-weight: 500;
+        }
+
+        body.light-mode .info-value {
+            color: #1e293b;
+        }
+
+        .info-value.highlight {
+            color: #06b6d4;
+            font-weight: 600;
+        }
+
+        /* Rankings */
+        .ranking-badges {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.625rem;
-            position: relative;
-            z-index: 1;
+            gap: 12px;
         }
 
-        .tag {
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--primary);
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.8125rem;
-            border: 1px solid rgba(16, 185, 129, 0.25);
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .tag:hover {
-            background: rgba(16, 185, 129, 0.2);
-            border-color: var(--primary);
-        }
-
-        /* About Section */
-        .about {
-            padding: 8rem 3rem;
-            background: var(--darker);
-        }
-
-        .about-content {
-            max-width: 1000px;
-            margin: 0 auto 5rem;
-            text-align: center;
-        }
-
-        .about-content p {
-            font-size: 1.125rem;
-            color: var(--gray-light);
-            line-height: 2;
-        }
-
-        .about-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2.5rem;
-        }
-
-        .about-card {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(20, 184, 166, 0.05));
-            border: 1px solid rgba(16, 185, 129, 0.2);
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
             border-radius: 20px;
-            padding: 3rem 2.5rem;
-            text-align: center;
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
+            font-size: 14px;
+            font-weight: 500;
         }
 
-        .about-card::before {
-            content: '';
+        .badge-score {
+            background: rgba(6, 182, 212, 0.2);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        /* WHOIS Information */
+        .whois-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .whois-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .whois-row:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        body.light-mode .whois-row {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        body.light-mode .whois-row:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .whois-label {
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        body.light-mode .whois-label {
+            color: #64748b;
+        }
+
+        .whois-value {
+            font-size: 13px;
+            color: #f1f5f9;
+            font-weight: 500;
+        }
+
+        body.light-mode .whois-value {
+            color: #1e293b;
+        }
+
+        /* Behavior Summary */
+        .behavior-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .behavior-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .behavior-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-2px);
+        }
+
+        body.light-mode .behavior-item {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        body.light-mode .behavior-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .behavior-label {
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        body.light-mode .behavior-label {
+            color: #475569;
+        }
+
+        .behavior-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #06b6d4;
+        }
+
+        .behavior-value.warning {
+            color: #fbbf24;
+        }
+
+        .behavior-link {
+            color: #06b6d4;
+            text-decoration: none;
+            font-size: 13px;
+            margin-left: 8px;
+        }
+
+        /* Timeline Chart */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .chart-container {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 16px;
+        }
+
+        body.light-mode .chart-container {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .chart {
+            width: 100%;
+            height: 250px;
+            position: relative;
+        }
+
+        .chart-line {
+            stroke: #06b6d4;
+            stroke-width: 2;
+            fill: none;
+            filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.5));
+        }
+
+        .chart-area {
+            fill: url(#gradient);
+            opacity: 0.3;
+        }
+
+        .chart-grid {
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 1;
+        }
+
+        .chart-label {
+            fill: #94a3b8;
+            font-size: 11px;
+        }
+
+        body.light-mode .chart-label {
+            fill: #64748b;
+        }
+
+        body.light-mode .chart-grid {
+            stroke: rgba(0, 0, 0, 0.1);
+        }
+
+        /* External Integrations */
+        .integration-placeholder {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 16px;
+            position: relative;
+        }
+
+        body.light-mode .integration-placeholder {
+            background: rgba(0, 0, 0, 0.02);
+            border: 2px dashed rgba(0, 0, 0, 0.1);
+        }
+
+        .integration-placeholder p {
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        body.light-mode .integration-placeholder p {
+            color: #64748b;
+        }
+
+        .integration-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        /* Locked Content */
+        .locked-content {
+            position: relative;
+            min-height: 300px;
+        }
+
+        .locked-overlay {
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 100%;
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.1), transparent);
+            bottom: 0;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .locked-overlay {
+            background: rgba(248, 250, 252, 0.7);
+        }
+
+        .locked-overlay.hidden {
             opacity: 0;
-            transition: opacity 0.4s;
+            pointer-events: none;
         }
 
-        .about-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.15);
-            border-color: var(--primary);
-        }
-
-        .about-card:hover::before {
-            opacity: 1;
-        }
-
-        .about-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        .lock-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
-            margin: 0 auto 2rem;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.3);
+            font-size: 28px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 16px rgba(6, 182, 212, 0.3);
+            animation: pulse 2s infinite;
         }
 
-        .about-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.75rem;
-            color: var(--light);
-            font-weight: 700;
-            position: relative;
-            z-index: 1;
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
-        .about-card .subtitle {
-            color: var(--primary);
+        .lock-text {
+            font-size: 18px;
             font-weight: 600;
-            font-size: 0.875rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
+            color: #f1f5f9;
+            margin-bottom: 8px;
         }
 
-        .about-card p {
-            color: var(--gray-light);
-            line-height: 1.8;
-            position: relative;
-            z-index: 1;
+        body.light-mode .lock-text {
+            color: #1e293b;
         }
 
-        /* Contact Section */
-        .contact {
-            padding: 8rem 3rem;
-            background: var(--dark);
-            position: relative;
+        .lock-subtext {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 20px;
         }
 
-        .contact-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 5rem;
-            align-items: start;
+        body.light-mode .lock-subtext {
+            color: #64748b;
         }
 
-        .contact-info h2 {
-            font-size: 2.75rem;
-            margin-bottom: 1.5rem;
-            color: var(--light);
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        .contact-info h2 .highlight {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .contact-info > p {
-            color: var(--gray-light);
-            line-height: 1.9;
-            margin-bottom: 3rem;
-            font-size: 1.0625rem;
-        }
-
-        .contact-details {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1.25rem;
-            padding: 1.5rem;
-            background: rgba(16, 185, 129, 0.05);
-            border: 1px solid rgba(16, 185, 129, 0.15);
-            border-radius: 12px;
-            transition: all 0.3s;
-        }
-
-        .contact-item:hover {
-            background: rgba(16, 185, 129, 0.1);
-            border-color: var(--primary);
-            transform: translateX(5px);
-        }
-
-        .contact-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
-        }
-
-        .contact-text {
-            flex: 1;
-        }
-
-        .contact-label {
-            color: var(--gray);
-            font-size: 0.875rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.375rem;
-        }
-
-        .contact-value {
-            color: var(--light);
-            font-weight: 600;
-            font-size: 1.0625rem;
-        }
-
-        .contact-form {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9));
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            border-radius: 24px;
-            padding: 3rem;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        .contact-form h3 {
-            font-size: 1.75rem;
-            margin-bottom: 0.75rem;
-            color: var(--light);
-            font-weight: 700;
-        }
-
-        .contact-form .subtitle {
-            color: var(--gray-light);
-            margin-bottom: 2.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            color: var(--gray-light);
-            font-size: 0.9375rem;
-            font-weight: 600;
-            margin-bottom: 0.625rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem 1.25rem;
-            border: 2px solid rgba(16, 185, 129, 0.15);
-            background: rgba(15, 23, 42, 0.6);
-            border-radius: 10px;
-            color: var(--light);
-            font-size: 1rem;
-            transition: all 0.3s;
-            font-family: inherit;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 140px;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: rgba(15, 23, 42, 0.8);
-            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
-        }
-
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: var(--gray);
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 1.125rem;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        .unlock-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
             color: white;
             border: none;
-            border-radius: 10px;
-            font-size: 1.0625rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
-            background: linear-gradient(135deg, var(--primary-light), var(--primary));
-        }
-
-        /* Footer */
-        footer {
-            background: var(--darker);
-            padding: 5rem 3rem 2rem;
-            border-top: 1px solid rgba(16, 185, 129, 0.1);
-        }
-
-        .footer-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 4rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-brand {
-            max-width: 350px;
-        }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .footer-logo-icon {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .footer-logo-text {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--light);
-        }
-
-        .footer-desc {
-            color: var(--gray-light);
-            line-height: 1.8;
-            margin-bottom: 2rem;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-icon {
-            width: 45px;
-            height: 45px;
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-            color: var(--gray-light);
-            text-decoration: none;
+            border-radius: 8px;
             font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        .social-icon:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        .unlock-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(6, 182, 212, 0.4);
         }
 
-        .footer-section h4 {
-            margin-bottom: 1.75rem;
-            font-size: 1.125rem;
-            color: var(--light);
-            font-weight: 700;
+        /* Hidden graph content */
+        .graph-content {
+            padding: 20px;
         }
 
-        .footer-links {
-            list-style: none;
+        .graph-bars {
             display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            gap: 12px;
+            margin-top: 20px;
         }
 
-        .footer-links a {
-            color: var(--gray-light);
-            text-decoration: none;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+        .bar {
+            flex: 1;
+            background: linear-gradient(180deg, #06b6d4, #3b82f6);
+            border-radius: 8px 8px 0 0;
+            min-width: 40px;
+            transition: all 0.3s ease;
+            position: relative;
         }
 
-        .footer-links a:hover {
-            color: var(--primary);
-            transform: translateX(5px);
+        .bar:hover {
+            opacity: 0.8;
+            transform: translateY(-5px);
         }
 
-        .footer-links a::before {
-            content: '→';
-            opacity: 0;
-            transition: opacity 0.3s;
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: #94a3b8;
+            white-space: nowrap;
         }
 
-        .footer-links a:hover::before {
-            opacity: 1;
+        body.light-mode .bar-label {
+            color: #64748b;
         }
 
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2.5rem;
-            border-top: 1px solid rgba(16, 185, 129, 0.1);
-            color: var(--gray);
+        /* Status Indicators */
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
         }
 
-        /* Responsive Design */
+        .status-safe {
+            background: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+        }
+
+        .status-warning {
+            background: #fbbf24;
+            box-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+        }
+
+        /* Responsive */
         @media (max-width: 1024px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero-container {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .hero-visual {
-                display: none;
-            }
-
-            .hero-content h1 {
-                font-size: 3rem;
-            }
-
-            .products-grid {
+            .grid {
                 grid-template-columns: 1fr;
             }
-
-            .about-container {
+            
+            .info-grid {
                 grid-template-columns: 1fr;
-            }
-
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr 1fr;
-                gap: 3rem;
             }
         }
 
-        @media (max-width: 640px) {
-            .nav-container {
-                padding: 0 1.5rem;
-            }
-
-            .hero-container,
-            .products,
-            .about,
-            .contact,
-            footer {
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
-            }
-
-            .hero-content h1 {
-                font-size: 2.25rem;
-            }
-
-            .section-header h2 {
-                font-size: 2rem;
-            }
-
-            .hero-form {
+        @media (max-width: 768px) {
+            .header {
                 flex-direction: column;
+                gap: 20px;
             }
 
-            .hero-stats {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
+            .search-info {
+                margin: 0;
+                text-align: center;
             }
 
-            .footer-container {
+            .behavior-grid {
                 grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo">
-                <div class="logo-icon">🛡️</div>
-                <span>Kaavalan</span>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">CyberCheck360</div>
+            <div class="search-info">
+                <div class="url-display">https://www.kaavalan.org</div>
+                <div class="last-searched">Last searched: few minutes ago</div>
             </div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#products">Products</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Blog</a></li>
-            </ul>
-            <button class="cta-btn">Contact Us</button>
+            <div class="action-buttons">
+                <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                    <div class="theme-toggle-slider">🌙</div>
+                </div>
+                <button class="btn btn-secondary">Add to Blacklist</button>
+                <button class="btn btn-primary">Add to Whitelist</button>
+            </div>
         </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-pattern"></div>
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <span>🔒</span>
-                    <span>Enterprise Security Platform</span>
-                </div>
-                <h1>Magically Block <span class="highlight">Cyber Threats</span></h1>
-                <p>Kaavalan lets you Block-Known-Bads and find Anomalies automatically. Leverage advanced machine learning and real-time threat intelligence to protect your digital assets with 100% automation.</p>
-                <div class="hero-form">
-                    <input type="email" placeholder="Enter your business email">
-                    <button class="cta-btn">Get Started</button>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">99.9%</div>
-                        <div class="stat-label">Threat Detection</div>
+        <!-- Main Content Grid -->
+        <div class="grid">
+            <!-- IP Information -->
+            <div class="card">
+                <div class="card-title">IP Information</div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">IP Address</div>
+                        <div class="info-value highlight">104.26.13.146</div>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Active Monitoring</div>
+                    <div class="info-item">
+                        <div class="info-label">Location</div>
+                        <div class="info-value">San Jose, United States</div>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-number">&lt;1ms</div>
-                        <div class="stat-label">Response Time</div>
+                    <div class="info-item">
+                        <div class="info-label">Timezone</div>
+                        <div class="info-value">America/Los_Angeles</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">ASN</div>
+                        <div class="info-value">13335</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">ASN Name</div>
+                        <div class="info-value">Cloudflare</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Service</div>
+                        <div class="info-value">Proxy</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Organization</div>
+                        <div class="info-value">Cloudflare</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Status</div>
+                        <div class="info-value">
+                            <span class="status-indicator status-safe"></span>
+                            Active
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="dashboard-mockup dashboard-1">
-                    <div class="dashboard-header">
-                        <div class="dashboard-icon">🔍</div>
-                        <div>
-                            <div class="dashboard-title">Threat Analysis</div>
-                            <div class="dashboard-subtitle">Real-time monitoring</div>
-                        </div>
-                    </div>
-                    <div class="metric-bar">
-                        <div class="metric-fill" style="width: 87%;"></div>
-                    </div>
-                    <div class="status-badge">✓ System Protected</div>
-                </div>
-                <div class="dashboard-mockup dashboard-2">
-                    <div class="dashboard-header">
-                        <div class="dashboard-icon">⚡</div>
-                        <div>
-                            <div class="dashboard-title">Auto Response</div>
-                            <div class="dashboard-subtitle">Instant mitigation</div>
-                        </div>
-                    </div>
-                    <div class="metric-bar">
-                        <div class="metric-fill" style="width: 94%;"></div>
-                    </div>
-                    <div class="status-badge">✓ Threats Blocked</div>
-                </div>
-                <div class="dashboard-mockup dashboard-3">
-                    <div class="dashboard-header">
-                        <div class="dashboard-icon">🧠</div>
-                        <div>
-                            <div class="dashboard-title">ML Detection</div>
-                            <div class="dashboard-subtitle">AI-powered security</div>
-                        </div>
-                    </div>
-                    <div class="metric-bar">
-                        <div class="metric-fill" style="width: 92%;"></div>
-                    </div>
-                    <div class="status-badge">✓ Learning Active</div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Products Section -->
-    <section class="products" id="products">
-        <div class="section-header">
-            <div class="section-tag">Our Solutions</div>
-            <h2>Explore Kaavalan By Product</h2>
-            <p>Comprehensive cybersecurity solutions powered by advanced threat intelligence and machine learning technology</p>
-        </div>
-        <div class="products-grid">
-            <div class="product-card">
-                <div class="product-icon-wrapper">📧</div>
-                <h3>Message Integrity Verification</h3>
-                <p>Safeguard your clicks with our SMS/Email Link Validation Service, utilizing advanced threat intelligence and sophisticated brand detection algorithms to protect against phishing attacks.</p>
-                <div class="feature-tags">
-                    <span class="tag">Email Client Plugin</span>
-                    <span class="tag">Free SMS</span>
-                    <span class="tag">Threat Intelligence</span>
-                    <span class="tag">Brand Detection</span>
+            <!-- Domain Rankings -->
+            <div class="card">
+                <div class="card-title">Domain Rankings</div>
+                <div class="info-item" style="margin-bottom: 16px;">
+                    <div class="info-label">Domain</div>
+                    <div class="info-value highlight">www.kaavalan.org</div>
+                </div>
+                <div class="ranking-badges">
+                    <div class="badge">
+                        Cisco
+                        <span class="badge-score">0</span>
+                    </div>
+                    <div class="badge">
+                        Tranco
+                        <span class="badge-score">0</span>
+                    </div>
+                    <div class="badge">
+                        Majestic
+                        <span class="badge-score">0</span>
+                    </div>
+                    <div class="badge">
+                        Open PageRank
+                        <span class="badge-score">0</span>
+                    </div>
+                    <div class="badge">
+                        Cloudflare
+                        <span class="badge-score">0</span>
+                    </div>
                 </div>
             </div>
-            <div class="product-card">
-                <div class="product-icon-wrapper">🔍</div>
-                <h3>Cybercheck360 Threat Intelligence</h3>
-                <p>A comprehensive SaaS-based threat intelligence platform developed by Kaavalan Limited, founded in 2024 to empower the cybersecurity ecosystem with real-time actionable insights.</p>
-                <div class="feature-tags">
-                    <span class="tag">Real-Time</span>
-                    <span class="tag">Historical</span>
-                    <span class="tag">Multi Source</span>
-                    <span class="tag">Geo Mapping</span>
-                    <span class="tag">Customization</span>
-                    <span class="tag">Alert & Notify</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-icon-wrapper">🚀</div>
-                <h3>Dynamic Threat Blocking</h3>
-                <p>Easily set up, block threats, and manage the security of your perimeter with 100% automation. Our intelligent system adapts to emerging threats in real-time.</p>
-                <div class="feature-tags">
-                    <span class="tag">Change Control</span>
-                    <span class="tag">Proactive</span>
-                    <span class="tag">Alerts</span>
-                    <span class="tag">AI and ML</span>
-                    <span class="tag">Block in Realtime</span>
-                    <span class="tag">Custom Blocking</span>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="section-header">
-            <div class="section-tag">About Kaavalan</div>
-            <h2>Protecting Your Digital Future</h2>
-        </div>
-        <div class="about-content">
-            <p>Founded in 2023 with a mission and a vision to protect you against cyber threats in the connected world. At Kaavalan, we leverage advanced machine learning (ML) and tap into reputable threat intelligence sources to deliver innovative solutions that safeguard your digital assets and shield your organization from ever-evolving cyber dangers.</p>
-        </div>
-        <div class="about-container">
-            <div class="about-card">
-                <div class="about-icon">🛡️</div>
-                <h3>Cyber Consultancy</h3>
-                <p class="subtitle">Cyber Resilience Partner</p>
-                <p>Expert guidance and strategic planning to strengthen your organization's cybersecurity posture and build resilience against emerging threats.</p>
+            <!-- WHOIS Information -->
+            <div class="card">
+                <div class="card-title">WHOIS Information</div>
+                <div class="whois-grid">
+                    <div class="whois-row">
+                        <div class="whois-label">Registration</div>
+                        <div class="whois-value">2023-09-01 13:58:00</div>
+                    </div>
+                    <div class="whois-row">
+                        <div class="whois-label">Last Updated</div>
+                        <div class="whois-value">2024-10-16 13:58:06</div>
+                    </div>
+                    <div class="whois-row">
+                        <div class="whois-label">Expiration</div>
+                        <div class="whois-value">2029-09-01 13:58:00</div>
+                    </div>
+                    <div class="whois-row">
+                        <div class="whois-label">Organization</div>
+                        <div class="whois-value">No Info</div>
+                    </div>
+                    <div class="whois-row">
+                        <div class="whois-label">Registrar</div>
+                        <div class="whois-value">GoDaddy.com, LLC</div>
+                    </div>
+                    <div class="whois-row">
+                        <div class="whois-label">Abuse Email</div>
+                        <div class="whois-value">abuse@godaddy.com</div>
+                    </div>
+                </div>
             </div>
-            <div class="about-card">
-                <div class="about-icon">🧠</div>
-                <h3>Threat Intelligence</h3>
-                <p class="subtitle">Informed Decision Hub</p>
-                <p>Real-time threat intelligence powered by advanced machine learning algorithms, providing actionable insights for proactive security measures.</p>
-            </div>
-            <div class="about-card">
-                <div class="about-icon">⚡</div>
-                <h3>Automated Threat Mitigation</h3>
-                <p class="subtitle">Instant Threat Response</p>
-                <p>Immediate automated response to emerging cyber threats, ensuring continuous protection and minimal disruption to your operations.</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="contact-container">
-            <div class="contact-info">
-                <h2>Let's Connect - <span class="highlight">Your Thoughts Matter!</span></h2>
-                <p>Feel free to reach out - we're here to make your experience with us as smooth as possible. Whether you're a client, partner, or just curious about what we do, your inquiries are always welcome. Drop us a line, and let's start a conversation. Your comfort is our priority, and we're excited to hear from you!</p>
-                <div class="contact-details">
-                    <div class="contact-item">
-                        <div class="contact-icon">📞</div>
-                        <div class="contact-text">
-                            <div class="contact-label">Phone Number</div>
-                            <div class="contact-value">+353 (0)87-260-4077</div>
+            <!-- Behavior Summary -->
+            <div class="card">
+                <div class="card-title">Behavior Summary</div>
+                <div class="behavior-grid">
+                    <div class="behavior-item">
+                        <span class="behavior-label">File Downloads</span>
+                        <span class="behavior-value">0</span>
+                    </div>
+                    <div class="behavior-item">
+                        <span class="behavior-label">Network Requests</span>
+                        <span class="behavior-value">88</span>
+                    </div>
+                    <div class="behavior-item">
+                        <span class="behavior-label">Redirections</span>
+                        <span class="behavior-value">3</span>
+                    </div>
+                    <div class="behavior-item">
+                        <span class="behavior-label">Domains Contacted</span>
+                        <span class="behavior-value">6</span>
+                    </div>
+                </div>
+                <div class="info-item" style="margin-top: 20px;">
+                    <div class="info-label">Console Statistics</div>
+                    <div class="info-value">
+                        <span class="behavior-value warning" style="font-size: 14px;">5 errors</span>
+                        <span style="color: #94a3b8; margin: 0 8px;">•</span>
+                        <span style="color: #fbbf24; font-size: 14px;">6 warnings</span>
+                        <span style="color: #94a3b8; margin: 0 8px;">•</span>
+                        <span style="color: #94a3b8; font-size: 14px;">0 info</span>
+                        <span style="color: #94a3b8; margin: 0 8px;">•</span>
+                        <span style="color: #10b981; font-size: 14px;">1 verbose</span>
+                    </div>
+                </div>
+                <div class="info-item" style="margin-top: 16px;">
+                    <div class="info-label">Security Indicators</div>
+                    <div class="info-value">
+                        <span style="font-size: 14px; color: #94a3b8;">Domain(12) Hash(0) IP(0) URL(11) E-mail(1)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Search Timeline -->
+        <div class="card full-width">
+            <div class="card-title">User Search Timeline (30 days)</div>
+            <div class="chart-container">
+                <svg class="chart" viewBox="0 0 1000 250" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.5" />
+                            <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Grid lines -->
+                    <line x1="0" y1="50" x2="1000" y2="50" class="chart-grid"/>
+                    <line x1="0" y1="100" x2="1000" y2="100" class="chart-grid"/>
+                    <line x1="0" y1="150" x2="1000" y2="150" class="chart-grid"/>
+                    <line x1="0" y1="200" x2="1000" y2="200" class="chart-grid"/>
+                    
+                    <!-- Data line -->
+                    <polyline
+                        class="chart-line"
+                        points="0,200 100,200 200,200 300,200 400,200 500,200 600,200 700,200 800,200 900,100 950,50 1000,30"
+                    />
+                    
+                    <!-- Data area -->
+                    <polygon
+                        class="chart-area"
+                        points="0,200 100,200 200,200 300,200 400,200 500,200 600,200 700,200 800,200 900,100 950,50 1000,30 1000,200"
+                    />
+                    
+                    <!-- Y-axis labels -->
+                    <text x="5" y="55" class="chart-label">6</text>
+                    <text x="5" y="105" class="chart-label">4</text>
+                    <text x="5" y="155" class="chart-label">2</text>
+                    <text x="5" y="205" class="chart-label">0</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- External Integrations -->
+        <div class="card full-width">
+            <div class="card-title">Advanced Analytics Dashboard</div>
+            <div class="locked-content">
+                <div class="locked-overlay" id="lockedOverlay">
+                    <div class="lock-icon">🔒</div>
+                    <div class="lock-text">Premium Feature</div>
+                    <div class="lock-subtext">Unlock advanced analytics and detailed insights</div>
+                    <button class="unlock-btn" onclick="unlockContent()">Unlock Now</button>
+                </div>
+                <div class="graph-content">
+                    <p style="color: #94a3b8; margin-bottom: 16px;">Traffic analysis by source</p>
+                    <div class="graph-bars">
+                        <div class="bar" style="height: 80%;">
+                            <span class="bar-label">Direct</span>
+                        </div>
+                        <div class="bar" style="height: 60%;">
+                            <span class="bar-label">Organic</span>
+                        </div>
+                        <div class="bar" style="height: 90%;">
+                            <span class="bar-label">Social</span>
+                        </div>
+                        <div class="bar" style="height: 45%;">
+                            <span class="bar-label">Referral</span>
+                        </div>
+                        <div class="bar" style="height: 70%;">
+                            <span class="bar-label">Email</span>
+                        </div>
+                        <div class="bar" style="height: 55%;">
+                            <span class="bar-label">Paid</span>
                         </div>
                     </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div class="contact-text">
-                            <div class="contact-label">Email Address</div>
-                            <div class="contact-value">info@kaavalan.org</div>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div class="contact-text">
-                            <div class="contact-label">Our Location</div>
-                            <div class="contact-value">ParkWest, Dublin 12, Ireland</div>
-                        </div>
-                    </div>
                 </div>
             </div>
-            <div class="contact-form">
-                <h3>Let's Connect - We're All Ears!</h3>
-                <p class="subtitle">Have a question, idea, or just want to say hello?</p>
-                <form>
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" placeholder="John Doe" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" placeholder="john@company.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Company Name</label>
-                        <input type="text" placeholder="Your Company">
-                    </div>
-                    <div class="form-group">
-                        <label>Your Message</label>
-                        <textarea placeholder="Tell us about your cybersecurity needs..."></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Submit Now</button>
-                </form>
-            </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-brand">
-                <div class="footer-logo">
-                    <div class="footer-logo-icon">🛡️</div>
-                    <span class="footer-logo-text">Kaavalan</span>
-                </div>
-                <p class="footer-desc">A Cloud Based SaaS solution designed to block threats using Threat Intelligence and ML Detections and honeypots around the world at an impressive scale.</p>
-                <div class="social-links">
-                    <a href="#" class="social-icon">in</a>
-                    <a href="#" class="social-icon">𝕏</a>
-                    <a href="#" class="social-icon">▶</a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <h4>Quick Links</h4>
-                <ul class="footer-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#services">Services</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Products</h4>
-                <ul class="footer-links">
-                    <li><a href="#">Threat Intel Lookup</a></li>
-                    <li><a href="#">Dynamic Threat Blocking</a></li>
-                    <li><a href="#">Improved Threat Detection</a></li>
-                    <li><a href="#">Insider Honeypot Detection</a></li>
-                    <li><a href="#">Message Integrity Verification</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Contact Us</h4>
-                <ul class="footer-links">
-                    <li><a href="#">ParkWest, Dublin 12, Ireland</a></li>
-                    <li><a href="mailto:info@kaavalan.org">info@kaavalan.org</a></li>
-                    <li><a href="tel:+353087260407">+353 (0)87-260-4077</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© Copyright 2024. All Rights Reserved by Kaavalan. Developed By KP Webtech</p>
-        </div>
-    </footer>
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const toggle = document.getElementById('themeToggle');
+            const slider = toggle.querySelector('.theme-toggle-slider');
+            
+            body.classList.toggle('light-mode');
+            toggle.classList.toggle('active');
+            
+            if (body.classList.contains('light-mode')) {
+                slider.textContent = '☀️';
+            } else {
+                slider.textContent = '🌙';
+            }
+        }
+
+        function unlockContent() {
+            const overlay = document.getElementById('lockedOverlay');
+            overlay.classList.add('hidden');
+        }
+    </script>
 </body>
 </html>
